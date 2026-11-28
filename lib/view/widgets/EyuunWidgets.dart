@@ -38,7 +38,8 @@ class EyuunWidgets {
   static Widget spacerVertical() => const SizedBox(height: 16);
   static Widget spacerHorizontal() => const SizedBox(width: 16);
 
-  static Widget cardBox({required Widget child, required ThemeData theme}) {
+  static Widget cardBox(
+      {required Widget child, required ThemeData theme, double padding = 20}) {
     return DecoratedBox(
         decoration: ArtDecoBoxDecoration(
             cornerBuilder: (p) => ScaffoldCornerPainter(p, squareSize: 6),
@@ -47,7 +48,7 @@ class EyuunWidgets {
             paint: Brushes.goldSparkling(),
             cornerSize: 16,
             background: theme.canvasColor.withAlpha(230)),
-        child: Padding(padding: EdgeInsets.all(20), child: child));
+        child: Padding(padding: EdgeInsets.all(padding), child: child));
   }
 
   static Widget floatingActionButton(

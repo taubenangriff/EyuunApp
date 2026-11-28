@@ -1,5 +1,8 @@
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:eyuunapp/view/popup/ImageCropPopup.dart';
+import 'package:eyuunapp/view/popup/PopupUtil.dart';
 import 'package:cross_file_image/cross_file_image.dart';
 import 'package:eyuunapp/services/ImageService.dart';
 import 'package:eyuunapp/view/controller/CharacterImageController.dart';
@@ -83,8 +86,27 @@ class _CharacterPortraitPickerState extends State<CharacterPortraitPicker> {
                     if (image == null) {
                       return;
                     }
+                    final bytes =
+                        await prepareImageForCrop(await image.readAsBytes());
+                    if (bytes == null) {
+                      PopupUtil.showPopup('Unsupported image format');
+                      return;
+                    }
+                    if (!context.mounted) return;
+                    final cropped = await PopupUtil.largePopup<Uint8List>(
+                      context,
+                      header: textService.getText("image_crop_page_header"),
+                      ImageCropPopup(imageBytes: bytes),
+                    );
+                    if (cropped == null) {
+                      return;
+                    }
                     setState(() {
-                      widget.imageController.changeImage(image);
+                      widget.imageController.changeImage(XFile.fromData(
+                        cropped,
+                        mimeType: 'image/png',
+                        name: 'portrait.png',
+                      ));
                     });
                   },
                   child: DecoratedBox(

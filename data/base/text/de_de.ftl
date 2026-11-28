@@ -563,3 +563,4 @@ throw_weapon_onehand_throw = Werfen
 throw_weapon_throw_fluff = Wirft diese Wurfwaffe in einem Fernkampfangriff und verursacht den Erfolgswert als Schaden.
 reload_weapon_reload_fluff = Lädt diese Waffe nach 
 reload_weapon_reload = Nachladen 
+image_crop_page_header = Bild zuschneiden
