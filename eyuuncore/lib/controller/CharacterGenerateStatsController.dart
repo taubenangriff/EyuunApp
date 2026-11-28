@@ -65,6 +65,8 @@ class CharacterGenerateStatsController {
       locator<CharacterTablesFeatureComponent>().baseInventoryCapacity +
       _aggregateImpact(AttributeImpactType.Inventory);
 
+  int getBaseHealth() => locator<CharacterTablesFeatureComponent>().baseHealth;
+
   void finalizeStats() {
     healthComponent?.maxHitpoints = getMaxHealth().upgradable;
     healthComponent?.naturalArmor = getNaturalArmor().upgradable;
