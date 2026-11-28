@@ -40,13 +40,17 @@ class _DyingWidgetState extends State<DyingWidget> {
               '!Dying',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             )),
-        if(widget.controller.isDying()) ...{
+        if (widget.controller.isDying()) ...{
           EyuunWidgets.spacerVertical(),
-          Center(child: Text(locator<TextService>().getText('uitext_indyingstate'), style: theme.textTheme.bodyMedium))
+          Center(
+              child: Text(locator<TextService>().getText('uitext_indyingstate'),
+                  style: theme.textTheme.bodyMedium))
         },
-        if(widget.controller.isStabilized()) ...{
+        if (widget.controller.isStabilized()) ...{
           EyuunWidgets.spacerVertical(),
-          Center(child: Text(locator<TextService>().getText('uitext_stabilized'), style: theme.textTheme.bodyMedium))
+          Center(
+              child: Text(locator<TextService>().getText('uitext_stabilized'),
+                  style: theme.textTheme.bodyMedium))
         },
         EyuunWidgets.spacerVertical(),
         Wrap(
@@ -66,7 +70,7 @@ class _DyingWidgetState extends State<DyingWidget> {
                     attributes: widget.attributes!,
                     iconSize: 52)
               ]),
-            if(widget.controller.isDying()) ... {
+            if (widget.controller.isDying()) ...{
               EyuunWidgets.spacerHorizontal(),
               EyuunWidgets.floatingActionButton(
                   text: '!Get stabilized',
@@ -78,7 +82,7 @@ class _DyingWidgetState extends State<DyingWidget> {
                     });
                   }),
             },
-            if(widget.controller.isDying()) ... {
+            if (widget.controller.isDying()) ...{
               EyuunWidgets.spacerHorizontal(),
               EyuunWidgets.floatingActionButton(
                   text: '!Pass Deathsave',
@@ -90,7 +94,7 @@ class _DyingWidgetState extends State<DyingWidget> {
                     });
                   }),
             },
-            if(widget.controller.isDying()) ... {
+            if (widget.controller.isDying()) ...{
               EyuunWidgets.spacerHorizontal(),
               EyuunWidgets.floatingActionButton(
                   icon: Icons.directions_transit_filled_outlined,
@@ -99,9 +103,11 @@ class _DyingWidgetState extends State<DyingWidget> {
                   height: 50,
                   onPressed: () {
                     setState(() {
-                      PopupUtil.popup(context,
-                          Center(child: Text(
-                              "Are you sure this character is dead?")))
+                      PopupUtil.popup(
+                              context,
+                              Center(
+                                  child: Text(
+                                      "Are you sure this character is dead?")))
                           .then((value) {
                         if (value == null) return;
                         //TODO implement proper dialog here
@@ -110,7 +116,7 @@ class _DyingWidgetState extends State<DyingWidget> {
                     });
                   }),
             },
-            if(widget.controller.isStabilized()) ... {
+            if (widget.controller.isStabilized()) ...{
               EyuunWidgets.spacerHorizontal(),
               EyuunWidgets.floatingActionButton(
                   text: 'Take Damage',

@@ -1,0 +1,49 @@
+{
+    "standard": {
+        "typeId": "armor_list"
+    },
+    "text": { },
+    "assetBundle": {
+        "assets": [
+            {
+                "id": "armor_leather"
+            },
+            {
+                "id": "armor_iron_chainmail"
+            },
+            {
+                "id": "armor_iron"
+            },
+            {
+                "id": "armor_hardened_leather"
+            },
+            {
+                "id": "armor_steel_chainmail"
+            },
+            {
+                "id": "armor_steel"
+            },
+            {
+                "id": "armor_metal_leather"
+            },
+            {
+                "id": "armor_aluminum_chainmail"
+            },
+            {
+                "id": "armor_aluminum"
+            },
+            {
+                "id": "armor_primal_leather"
+            },
+            {
+                "id": "armor_titanium_chainmail"
+            },
+            {
+                "id": "armor_titanium"
+            }
+        ]
+    },
+    "icon": {
+        "iconFilepath": "data/base/icons/item/item_treasure_chest_fire_tier1.png"
+    }
+}

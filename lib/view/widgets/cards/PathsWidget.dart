@@ -169,8 +169,6 @@ class _PathsWidgetState extends State<PathsWidget> {
               })));
     }
 
-    final theme = Theme.of(context);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -192,121 +190,109 @@ class _PathsWidgetState extends State<PathsWidget> {
           }
 
           var pathType = pathComponent.pathType;
+          final progressFraction = (progress / progressMax).clamp(0.0, 1.0);
 
           return Padding(
               padding: const EdgeInsets.all(12),
-              child: Container(
-                  padding: EdgeInsets.all(4),
+              child: DecoratedBox(
+                  position: DecorationPosition.foreground,
                   decoration: ArtDecoBoxDecoration(
                       cornerBuilder: (p) => ThickThinThickCornerPainter(p),
                       verticalLineBuilder: (p) => ThickThinThickLinePainter(p),
                       horizontalLineBuilder: (p) =>
                           ThickThinThickLinePainter(p),
                       paint: Brushes.goldSparkling()..strokeWidth = 1.25,
-                      cornerSize: 5),
-                  child: InkWell(
-                      onTap: () {
-                        PopupUtil.largePopup(
-                            context,
-                            PathPopup(
-                                pathController: pathController,
-                                pathId: path.getTypeId()),
-                            maximumSize: const Size(1100, 900),
-                            header: "",
-                            background: const AssetImage(
-                                'data/base/ui/bg/background.jpg'));
-                      },
-                      borderRadius: BorderRadius.circular(
-                          8), // optional for ripple effect
-                      child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 10, horizontal: 10),
-                          child: Row(
-                            children: [
-                              // Title on the left
-                              SizedBox(
-                                width: 120,
-                                child: Text(
-                                  locator<TextService>()
-                                      .getTextFromEntity(path),
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.bold),
+                      cornerSize: 3),
+                  child: LayoutBuilder(builder: (context, constraints) {
+                    return Stack(clipBehavior: Clip.none, children: [
+                      Positioned.fill(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: FractionallySizedBox(
+                            widthFactor: progressFraction,
+                            heightFactor: 1,
+                            child: ColoredBox(
+                              color: pathType.color.withOpacity(0.35),
+                            ),
+                          ),
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          PopupUtil.largePopup(
+                              context,
+                              PathPopup(
+                                  pathController: pathController,
+                                  pathId: path.getTypeId()),
+                              maximumSize: const Size(1100, 900),
+                              header: "",
+                              background: const AssetImage(
+                                  'data/base/ui/bg/background.jpg'));
+                        },
+                        borderRadius: BorderRadius.circular(
+                            8), // optional for ripple effect
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 14),
+                              child: ConstrainedBox(
+                                constraints:
+                                    const BoxConstraints(minHeight: 28),
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 120,
+                                      child: Text(
+                                        locator<TextService>()
+                                            .getTextFromEntity(path),
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                    ),
+                                    const Expanded(child: SizedBox()),
+                                  ],
                                 ),
                               ),
-
-                              // Progress bar with number
-                              Expanded(
-                                child: LayoutBuilder(
-                                  builder: (context, constraints) {
-                                    final barWidth = constraints.maxWidth;
-                                    final position =
-                                        (progress / progressMax) * barWidth;
-
-                                    return Stack(
-                                      clipBehavior: Clip.none,
-                                      children: [
-                                        // Base bar
-                                        Container(
-                                          height: 28,
-                                          decoration: BoxDecoration(
-                                            color: theme.splashColor,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                          ),
-                                        ),
-                                        // Filled progress
-                                        Container(
-                                          width: position,
-                                          height: 28,
-                                          decoration: BoxDecoration(
-                                            color: pathType.color,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                          ),
-                                        ),
-                                        // Number at progress
-                                        Positioned(
-                                          left: position -
-                                              20, // adjust so text is centered
-                                          top: -6,
-                                          bottom: -6,
-                                          child: Center(
-                                            child: Container(
-                                              width: 36,
-                                              height: 36,
-                                              decoration: ArtDecoBoxDecoration(
-                                                  cornerBuilder: (p) =>
-                                                      DoubleLineCornerPainter(
-                                                          p),
-                                                  verticalLineBuilder: (p) =>
-                                                      DoubleLinePainter(p),
-                                                  horizontalLineBuilder: (p) =>
-                                                      DoubleLinePainter(p),
-                                                  paint: Brushes.goldSparkling()
-                                                    ..strokeWidth = 1.5,
-                                                  cornerSize: 12,
-                                                  background: pathType.color),
-                                              alignment: Alignment.center,
-                                              child: Text(
-                                                '$progress',
-                                                style: TextStyle(
-                                                  color: pathType.textColor,
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    );
-                                  },
+                            ),
+                            Positioned(
+                              left:
+                                  constraints.maxWidth * progressFraction - 18,
+                              top: 0,
+                              bottom: 0,
+                              child: Center(
+                                child: Container(
+                                  width: 36,
+                                  height: 36,
+                                  decoration: ArtDecoBoxDecoration(
+                                      cornerBuilder: (p) =>
+                                          DoubleLineCornerPainter(p),
+                                      verticalLineBuilder: (p) =>
+                                          DoubleLinePainter(p),
+                                      horizontalLineBuilder: (p) =>
+                                          DoubleLinePainter(p),
+                                      paint: Brushes.goldSparkling()
+                                        ..strokeWidth = 1.5,
+                                      cornerSize: 12,
+                                      background: pathType.color),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    '$progress',
+                                    style: TextStyle(
+                                      color: pathType.textColor,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
                                 ),
-                              )
-                            ],
-                          ))
-                      // replace with your widget
-                      )));
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ]);
+                  })));
         }),
         if (pathController.canPickNewPath()) const SizedBox(height: 16),
         if (pathController.canPickNewPath())

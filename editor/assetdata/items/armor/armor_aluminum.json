@@ -1,0 +1,25 @@
+{
+  "standard": {
+    "typeId": "armor_aluminum"
+  },
+  "text": {
+    "fluff": "aluminiumruestung_fluff"
+  },
+  "item": {
+    "categoryText": "item_category_armor",
+    "maxStackSize": 1
+  },
+  "cost": {
+    "money": 3000
+  },
+  "armor": {
+    "armorToughness": 9,
+    "splittableImpactOnCraft": 0,
+    "evasionImpactOnCraft": 3,
+    "athleticImpactOnCraft": 3,
+    "stealthImpactOnCraft": 3
+  },
+  "icon": {
+    "iconFilepath": "data/base/icons/armor/armor_plate_armor_ice_tier3.png"
+  }
+}

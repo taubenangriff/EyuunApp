@@ -1,0 +1,25 @@
+{
+  "standard": {
+    "typeId": "armor_titanium_chainmail"
+  },
+  "text": {
+    "fluff": "titaniumkettenpanzer_fluff"
+  },
+  "item": {
+    "categoryText": "item_category_armor",
+    "maxStackSize": 1
+  },
+  "cost": {
+    "money": 4000
+  },
+  "armor": {
+    "armorToughness": 9,
+    "splittableImpactOnCraft": 4,
+    "evasionImpactOnCraft": 0,
+    "athleticImpactOnCraft": 0,
+    "stealthImpactOnCraft": 0
+  },
+  "icon": {
+    "iconFilepath": "data/base/icons/armor/armor_chainmail_arcane_tier3.png"
+  }
+}

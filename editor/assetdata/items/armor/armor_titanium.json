@@ -1,0 +1,25 @@
+{
+  "standard": {
+    "typeId": "armor_titanium"
+  },
+  "text": {
+    "fluff": "titaniumruestung_fluff"
+  },
+  "item": {
+    "categoryText": "item_category_armor",
+    "maxStackSize": 1
+  },
+  "cost": {
+    "money": 4000
+  },
+  "armor": {
+    "armorToughness": 11,
+    "splittableImpactOnCraft": 0,
+    "evasionImpactOnCraft": 4,
+    "athleticImpactOnCraft": 4,
+    "stealthImpactOnCraft": 4
+  },
+  "icon": {
+    "iconFilepath": "data/base/icons/armor/armor_plate_armor_arcane_tier3.png"
+  }
+}

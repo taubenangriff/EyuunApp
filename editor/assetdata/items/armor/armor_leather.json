@@ -1,0 +1,25 @@
+{
+  "standard": {
+    "typeId": "armor_leather"
+  },
+  "text": {
+    "fluff": "lederruestung_fluff"
+  },
+  "item": {
+    "categoryText": "item_category_armor",
+    "maxStackSize": 1
+  },
+  "cost": {
+    "money": 1000
+  },
+  "armor": {
+    "armorToughness": 3,
+    "splittableImpactOnCraft": 0,
+    "evasionImpactOnCraft": 0,
+    "athleticImpactOnCraft": 0,
+    "stealthImpactOnCraft": 0
+  },
+  "icon": {
+    "iconFilepath": "data/base/icons/armor/armor_leather_armor_fire_tier1.png"
+  }
+}

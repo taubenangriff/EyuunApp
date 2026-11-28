@@ -1,0 +1,25 @@
+{
+  "standard": {
+    "typeId": "armor_steel_chainmail"
+  },
+  "text": {
+    "fluff": "stahlkettenpanzer_fluff"
+  },
+  "item": {
+    "categoryText": "item_category_armor",
+    "maxStackSize": 1
+  },
+  "cost": {
+    "money": 2000
+  },
+  "armor": {
+    "armorToughness": 6,
+    "splittableImpactOnCraft": 2,
+    "evasionImpactOnCraft": 0,
+    "athleticImpactOnCraft": 0,
+    "stealthImpactOnCraft": 0
+  },
+  "icon": {
+    "iconFilepath": "data/base/icons/armor/armor_chainmail_fire_tier2.png"
+  }
+}

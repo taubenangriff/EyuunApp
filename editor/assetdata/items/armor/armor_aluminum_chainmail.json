@@ -1,0 +1,25 @@
+{
+  "standard": {
+    "typeId": "armor_aluminum_chainmail"
+  },
+  "text": {
+    "fluff": "aluminiumkettenpanzer_fluff"
+  },
+  "item": {
+    "categoryText": "item_category_armor",
+    "maxStackSize": 1
+  },
+  "cost": {
+    "money": 3000
+  },
+  "armor": {
+    "armorToughness": 7,
+    "splittableImpactOnCraft": 3,
+    "evasionImpactOnCraft": 0,
+    "athleticImpactOnCraft": 0,
+    "stealthImpactOnCraft": 0
+  },
+  "icon": {
+    "iconFilepath": "data/base/icons/armor/armor_chainmail_ice_tier3.png"
+  }
+}

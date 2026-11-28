@@ -1,0 +1,25 @@
+{
+  "standard": {
+    "typeId": "armor_steel"
+  },
+  "text": {
+    "fluff": "stahlruestung_fluff"
+  },
+  "item": {
+    "categoryText": "item_category_armor",
+    "maxStackSize": 1
+  },
+  "cost": {
+    "money": 2000
+  },
+  "armor": {
+    "armorToughness": 7,
+    "splittableImpactOnCraft": 0,
+    "evasionImpactOnCraft": 2,
+    "athleticImpactOnCraft": 2,
+    "stealthImpactOnCraft": 2
+  },
+  "icon": {
+    "iconFilepath": "data/base/icons/armor/armor_plate_armor_fire_tier2.png"
+  }
+}

@@ -77,7 +77,9 @@ class _CombatPageState extends State<CombatPage> {
                     EyuunWidgets.informationBox(
                         child: EyuunWidgets.cardBox(
                             child: CombatStatsRow(
-                                combat: combat, skillLearner: skillLearner!),
+                                combat: combat,
+                                health: health,
+                                skillLearner: skillLearner!),
                             theme: theme),
                         link: 'https://eyuun.de/kaempfe'),
                   EyuunWidgets.spacerWidget(),

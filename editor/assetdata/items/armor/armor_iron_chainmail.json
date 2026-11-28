@@ -1,0 +1,25 @@
+{
+  "standard": {
+    "typeId": "armor_iron_chainmail"
+  },
+  "text": {
+    "fluff": "eisenkettenpanzer_fluff"
+  },
+  "item": {
+    "categoryText": "item_category_armor",
+    "maxStackSize": 1
+  },
+  "cost": {
+    "money": 1000
+  },
+  "armor": {
+    "armorToughness": 4,
+    "splittableImpactOnCraft": 1,
+    "evasionImpactOnCraft": 0,
+    "athleticImpactOnCraft": 0,
+    "stealthImpactOnCraft": 0
+  },
+  "icon": {
+    "iconFilepath": "data/base/icons/armor/armor_chainmail_fire_tier1.png"
+  }
+}
