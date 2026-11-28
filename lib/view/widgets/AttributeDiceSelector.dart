@@ -166,7 +166,10 @@ class _AttributeDiceSelectorState extends State<AttributeDiceSelector> {
           ),
           StatItem(
             icon: Icons.favorite,
-            label: textService.getText('uitext_initattributes_stat_health'),
+            label: textService.getText('uitext_initattributes_stat_health',
+                formatArgs: [
+                  characterGenerateStatsController.getBaseHealth().toString()
+                ]),
             value: characterGenerateStatsController.getMaxHealth(),
           ),
           StatItem(
