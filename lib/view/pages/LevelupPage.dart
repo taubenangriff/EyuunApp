@@ -41,10 +41,16 @@ class _LevelupPageState extends State<LevelupPage> {
   void initState() {
     super.initState();
     final character = locator<CharacterService>().character;
-    _healthController = HealthLevelupController(character);
-    _attributesController = character.has<AttributesComponent>()
+    final attributesController = character.has<AttributesComponent>()
         ? AttributesUpgradeController(character)
         : null;
+    _attributesController = attributesController;
+    _healthController = HealthLevelupController(
+      character,
+      attributeEntries: attributesController == null
+          ? null
+          : () => attributesController.statValues,
+    );
 
     _canUpgradeAttributes = _attributesController != null &&
         character.get<AttributesComponent>()!.statValues.any((entry) =>
@@ -146,6 +152,8 @@ class _LevelupPageState extends State<LevelupPage> {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: EyuunWidgets.floatingActionButton(
+        width: 150.0,
+        height: 50.0,
         text: _currentStage == LevelupStage.health
             ? textService.getText('uitext_levelup_complete')
             : textService.getText('uitext_next'),

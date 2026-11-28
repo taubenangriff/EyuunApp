@@ -4,6 +4,7 @@ import 'package:eyuuncore/components/Attributes.dart';
 import 'package:eyuuncore/components/health.dart';
 import 'package:eyuuncore/components/upgrade/HealthUpgrade.dart';
 import 'package:eyuuncore/components/upgradable.dart';
+import 'package:eyuuncore/core/components/EntityExtensions.dart';
 import 'package:eyuuncore/core/services/GameObjectService.dart';
 import 'package:eyuuncore/core/services/WorldManager.dart';
 import 'package:eyuuncore/enums/dice.dart';
@@ -26,8 +27,12 @@ class HealthLevelupController {
   int rolledValue = 2;
   Entity levelingEntity;
   List<AttributeEntry> healthEntries = [];
+  final List<AttributeEntry> Function()? _attributeEntries;
 
-  HealthLevelupController(this.levelingEntity) {
+  /// [attributeEntries] can supply uncommitted attribute changes for the preview.
+  HealthLevelupController(this.levelingEntity, {
+    List<AttributeEntry> Function()? attributeEntries,
+  }) : _attributeEntries = attributeEntries {
     if (!levelingEntity.has<AttributesComponent>()) {
       throw ArgumentError('Leveling entity must have an AttributesComponent.');
     }
@@ -43,10 +48,13 @@ class HealthLevelupController {
 
   /// The health attributes sorted ascending by dice, ties broken by [_healthStatIds].
   List<AttributeEntry> _sortedEntries() {
-    final attributes = levelingEntity.get<AttributesComponent>()!;
+    final attributes = _attributeEntries?.call() ??
+        levelingEntity.get<AttributesComponent>()!.statValues;
     final entries = _healthStatIds.map((id) {
-      return attributes.getStatEntry(id) ??
-          (throw StateError('Leveling entity has no attribute $id'));
+      for (final entry in attributes) {
+        if (entry.stat.getTypeId() == id) return entry;
+      }
+      throw StateError('Leveling entity has no attribute $id');
     }).toList();
     final order = {for (var i = 0; i < entries.length; i++) entries[i]: i};
     entries.sort((a, b) {
